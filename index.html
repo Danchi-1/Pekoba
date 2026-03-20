@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pekoba — Personal Knowledge Base Agent</title>
+  <meta name="description" content="Turn your documents into intelligent conversations. Upload, organize, and query your personal knowledge with Pekoba — your AI-powered knowledge base agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       LANDING PAGE
+       ============================================================ -->
+  <div id="page-home" class="page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <!-- Logo -->
+        <a class="navbar-logo" href="#" id="home-logo-link" aria-label="Pekoba Home">
+          <div class="logo-sphere" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+              <ellipse cx="24" cy="24" rx="10" ry="22" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <ellipse cx="24" cy="24" rx="22" ry="10" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.9"/>
+              <circle cx="12" cy="14" r="2.5" fill="currentColor" opacity="0.6"/>
+              <circle cx="36" cy="14" r="2" fill="currentColor" opacity="0.4"/>
+              <circle cx="10" cy="30" r="2" fill="currentColor" opacity="0.4"/>
+              <circle cx="38" cy="32" r="2.5" fill="currentColor" opacity="0.6"/>
+              <line x1="24" y1="24" x2="12" y2="14" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+              <line x1="24" y1="24" x2="36" y2="14" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+              <line x1="24" y1="24" x2="10" y2="30" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+              <line x1="24" y1="24" x2="38" y2="32" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+            </svg>
+          </div>
+          <span class="logo-text">Pekoba</span>
+        </a>
+
+        <!-- Center Nav -->
+        <div class="navbar-center">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#about" class="nav-link">About</a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="navbar-right">
+          <button class="theme-toggle" id="theme-toggle-home" aria-label="Toggle theme" title="Toggle theme">
+            <span class="theme-icon theme-icon-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+          <button class="avatar-btn" id="home-avatar-btn" aria-label="Open profile settings" title="Profile">
+            <span class="avatar-initials">JD</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Knowledge Management
+        </div>
+        <h1 class="hero-headline">
+          Turn Your Documents Into<br/>
+          <span class="headline-accent">Intelligent Conversations</span>
+        </h1>
+        <p class="hero-subtext">
+          Upload, organize, and query your personal knowledge with Pekoba.<br/>
+          Get precise, referenced answers grounded in your own documents.
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-large" id="hero-enter-btn">
+            Enter Dashboard
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-large">
+            Watch Demo
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">10K+</span>
+            <span class="stat-label">Documents Processed</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number">99.2%</span>
+            <span class="stat-label">Retrieval Accuracy</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-number">&lt;1s</span>
+            <span class="stat-label">Response Time</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-mockup">
+          <div class="mockup-chat">
+            <div class="mockup-msg user-msg">What are the key findings from Q3?</div>
+            <div class="mockup-msg ai-msg">
+              <div class="mockup-msg-header">
+                <div class="mockup-logo-sm"></div> Pekoba
+              </div>
+              Based on your documents, Q3 showed a <strong>23% revenue increase</strong>...
+              <div class="mockup-sources">📎 2 sources referenced</div>
+            </div>
+          </div>
+          <div class="mockup-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Capabilities</span>
+          <h2 class="section-title">Everything You Need</h2>
+          <p class="section-subtitle">Pekoba combines powerful document processing with conversational AI to give you instant access to your knowledge.</p>
+        </div>
+        <div class="features-grid">
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap feature-icon-blue">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <h3 class="feature-title">Document Ingestion</h3>
+            <p class="feature-desc">Drag, drop, and process PDFs, Word docs, Markdown, and plain text files instantly. Pekoba handles the heavy lifting.</p>
+            <div class="feature-tags">
+              <span class="tag">PDF</span>
+              <span class="tag">DOCX</span>
+              <span class="tag">MD</span>
+              <span class="tag">TXT</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap feature-icon-green">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </div>
+            <h3 class="feature-title">Intelligent Retrieval</h3>
+            <p class="feature-desc">Semantic vector search finds exactly what you need — not just keyword matches, but contextually relevant passages.</p>
+            <div class="feature-tags">
+              <span class="tag">Semantic</span>
+              <span class="tag">Vector Search</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap feature-icon-gold">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="feature-title">Conversational AI</h3>
+            <p class="feature-desc">Ask follow-up questions, get summaries, or drill into specifics. Every answer is sourced directly from your documents.</p>
+            <div class="feature-tags">
+              <span class="tag">Chat</span>
+              <span class="tag">Follow-ups</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrap feature-icon-silver">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="feature-title">Knowledge Organization</h3>
+            <p class="feature-desc">Structure your knowledge into topic-based bases. Isolate domains, switch contexts, and manage complexity effortlessly.</p>
+            <div class="feature-tags">
+              <span class="tag">KB Groups</span>
+              <span class="tag">Namespaces</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Process</span>
+          <h2 class="section-title">How Pekoba Works</h2>
+          <p class="section-subtitle">Four simple steps from raw documents to intelligent answers.</p>
+        </div>
+        <div class="steps-row">
+
+          <div class="step-item">
+            <div class="step-number">01</div>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 class="step-title">Upload Documents</h3>
+            <p class="step-desc">Add your PDFs, notes, reports, and files to a Knowledge Base.</p>
+          </div>
+
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 12 Q20 2 40 12"/><path d="M32 8 L40 12 L32 16"/></svg>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">02</div>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="step-title">Pekoba Indexes Them</h3>
+            <p class="step-desc">Documents are chunked, embedded, and stored as semantic vectors.</p>
+          </div>
+
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 12 Q20 2 40 12"/><path d="M32 8 L40 12 L32 16"/></svg>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">03</div>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 class="step-title">Ask Questions</h3>
+            <p class="step-desc">Chat naturally in plain English — no query language needed.</p>
+          </div>
+
+          <div class="step-connector" aria-hidden="true">
+            <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 12 Q20 2 40 12"/><path d="M32 8 L40 12 L32 16"/></svg>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">04</div>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="step-title">Get Referenced Answers</h3>
+            <p class="step-desc">Receive grounded responses with exact source citations from your docs.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section" id="about">
+      <div class="cta-inner">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <h2 class="cta-title">Start building your knowledge base today</h2>
+        <p class="cta-sub">Join thousands of professionals who trust Pekoba to power their knowledge workflows.</p>
+        <button class="btn btn-primary btn-large" id="cta-open-btn">
+          Open Pekoba
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-logo">
+          <div class="logo-sphere logo-sphere-sm">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+              <ellipse cx="24" cy="24" rx="10" ry="22" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.9"/>
+            </svg>
+          </div>
+          <span>Pekoba</span>
+        </div>
+        <p class="footer-copy">&copy; 2026 Pekoba. Personal Knowledge Base Agent.</p>
+      </div>
+    </footer>
+
+  </div><!-- /page-home -->
+
+
+  <!-- ============================================================
+       DASHBOARD PAGE
+       ============================================================ -->
+  <div id="page-dashboard" class="page hidden">
+
+    <div id="layout" class="app-layout">
+
+      <!-- ====== SIDEBAR ====== -->
+      <aside class="sidebar" id="sidebar">
+
+        <!-- Sidebar Logo -->
+        <div class="sidebar-logo" id="sidebar-logo-btn" role="button" tabindex="0" aria-label="Back to home">
+          <div class="logo-sphere logo-sphere-sm">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+              <ellipse cx="24" cy="24" rx="10" ry="22" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <ellipse cx="24" cy="24" rx="22" ry="10" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="sidebar-brand">Pekoba</span>
+        </div>
+
+        <!-- Knowledge Bases -->
+        <div class="sidebar-section">
+          <div class="sidebar-section-header">
+            <span class="sidebar-section-label">Knowledge Bases</span>
+            <button class="sidebar-add-btn" id="new-kb-btn" aria-label="New Knowledge Base" title="New KB">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <ul class="kb-list" id="kb-list" role="list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <button class="sidebar-avatar-btn" id="sidebar-avatar-btn" aria-label="Open settings" title="Settings">
+            <span class="avatar-initials">JD</span>
+            <div class="sidebar-avatar-info">
+              <span class="avatar-name">John Doe</span>
+              <span class="avatar-role">Pro Plan</span>
+            </div>
+            <svg class="avatar-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </aside>
+
+      <!-- ====== CHAT AREA ====== -->
+      <main class="chat-area" id="chat-area">
+
+        <!-- Chat Header -->
+        <header class="chat-header">
+          <div class="chat-header-info">
+            <h1 class="chat-kb-name" id="chat-kb-name">Select a Knowledge Base</h1>
+            <div class="chat-status" id="chat-status">
+              <span class="status-dot status-ready"></span>
+              <span class="status-text" id="status-text">Ready</span>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button class="icon-btn" id="clear-chat-btn" title="Clear chat" aria-label="Clear chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+            <button class="icon-btn" id="reindex-btn" title="Re-index documents" aria-label="Re-index">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Chat Body (messages) -->
+        <div class="chat-body" id="chat-body" role="log" aria-live="polite" aria-label="Chat messages">
+
+          <!-- Empty State -->
+          <div class="chat-empty" id="chat-empty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="32" cy="32" r="28" opacity="0.2"/>
+                <ellipse cx="32" cy="32" rx="14" ry="28" opacity="0.3"/>
+                <ellipse cx="32" cy="32" rx="28" ry="14" opacity="0.3"/>
+                <circle cx="32" cy="32" r="7" opacity="0.8"/>
+              </svg>
+            </div>
+            <h2 class="empty-title">Ask Pekoba anything</h2>
+            <p class="empty-sub">Select a Knowledge Base and start chatting. Pekoba will answer with exact references from your documents.</p>
+            <div class="empty-chips">
+              <button class="chip" data-prompt="Summarize the key points from my documents">Summarize key points</button>
+              <button class="chip" data-prompt="What are the most important topics covered?">Key topics covered</button>
+              <button class="chip" data-prompt="Find any action items or tasks mentioned">Find action items</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <div class="input-wrap">
+            <textarea
+              class="chat-input"
+              id="chat-input"
+              placeholder="Ask Pekoba anything about your documents…"
+              rows="1"
+              aria-label="Message input"
+            ></textarea>
+            <div class="input-actions">
+              <span class="char-count" id="char-count"></span>
+              <button class="send-btn" id="send-btn" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="input-footer">Pekoba references your uploaded documents only. Always verify important information.</p>
+        </div>
+
+      </main>
+
+      <!-- ====== DOCUMENT PANEL ====== -->
+      <aside class="doc-panel" id="doc-panel">
+
+        <!-- Panel Header -->
+        <div class="doc-panel-header">
+          <h2 class="doc-panel-title">Documents</h2>
+          <div class="doc-panel-meta">
+            <span class="doc-count" id="doc-count">0 files</span>
+          </div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="upload-zone" role="region" aria-label="File upload area">
+          <div class="upload-zone-inner" id="upload-zone-inner">
+            <div class="upload-icon-wrap">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <p class="upload-label">Drag &amp; drop files here</p>
+            <p class="upload-sublabel">PDF, DOCX, MD, TXT supported</p>
+            <label class="btn btn-outline btn-sm" for="file-input">
+              Browse Files
+            </label>
+            <input type="file" id="file-input" multiple accept=".pdf,.docx,.doc,.md,.txt" class="sr-only" aria-label="Upload files" />
+          </div>
+        </div>
+
+        <!-- File List -->
+        <div class="file-list-wrap">
+          <div class="file-list-header">
+            <span class="file-list-label">Uploaded Files</span>
+            <button class="text-btn" id="clear-docs-btn" aria-label="Clear all documents">Clear all</button>
+          </div>
+          <ul class="file-list" id="file-list" role="list" aria-label="File list">
+            <!-- Dynamically populated -->
+          </ul>
+          <div class="file-list-empty" id="file-list-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <p>No documents yet</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div><!-- /layout -->
+
+  </div><!-- /page-dashboard -->
+
+
+  <!-- ============================================================
+       SETTINGS / PROFILE PANEL (Shared, slide-in)
+       ============================================================ -->
+  <div class="settings-overlay" id="settings-overlay" aria-hidden="true"></div>
+  <aside class="settings-panel" id="settings-panel" role="complementary" aria-label="Settings Panel" tabindex="-1">
+
+    <div class="settings-header">
+      <h2 class="settings-title">Settings</h2>
+      <button class="icon-btn" id="close-settings-btn" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Profile -->
+    <div class="settings-section">
+      <h3 class="settings-section-title">Profile</h3>
+      <div class="profile-block">
+        <div class="profile-avatar">
+          <span class="avatar-initials avatar-initials-lg">JD</span>
+          <button class="profile-avatar-edit" aria-label="Edit avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="profile-info">
+          <input class="profile-name-input" id="profile-name" type="text" value="John Doe" aria-label="Display name" />
+          <span class="profile-email">john.doe@pekoba.ai</span>
+          <span class="profile-plan-badge">Pro Plan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="settings-section">
+      <h3 class="settings-section-title">Appearance</h3>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Dark Mode</span>
+          <span class="settings-row-desc">Switch between light and dark themes</span>
+        </div>
+        <button class="toggle-switch" id="theme-toggle-settings" role="switch" aria-label="Toggle dark mode">
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="settings-section settings-section-danger">
+      <h3 class="settings-section-title">Data Management</h3>
+      <div class="danger-actions">
+        <button class="btn btn-danger-outline" id="clear-memory-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Clear Memory
+        </button>
+        <button class="btn btn-danger" id="reset-kb-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Reset Knowledge Base
+        </button>
+      </div>
+    </div>
+
+    <!-- Version -->
+    <div class="settings-footer-meta">
+      <span>Pekoba v1.0.0</span>
+      <span>·</span>
+      <a href="#" class="settings-link">Documentation</a>
+    </div>
+
+  </aside>
+
+
+  <!-- ============================================================
+       NEW KB MODAL
+       ============================================================ -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">New Knowledge Base</h3>
+        <button class="icon-btn" id="close-modal-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="kb-name-input">Name</label>
+        <input class="form-input" id="kb-name-input" type="text" placeholder="e.g. Research Papers, Q3 Reports…" aria-label="Knowledge base name" />
+        <label class="form-label" for="kb-desc-input">Description <span class="form-label-optional">(optional)</span></label>
+        <input class="form-input" id="kb-desc-input" type="text" placeholder="Brief description of this knowledge base…" aria-label="Knowledge base description" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancel-modal-btn">Cancel</button>
+        <button class="btn btn-primary" id="create-kb-btn">Create Knowledge Base</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JS -->
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
