@@ -7,6 +7,7 @@ from pathlib import Path
 
 # ---- Base Paths ----
 BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR.parent          # project root — contains index.html
 STORAGE_DIR = BASE_DIR / "storage" / "data"
 
 KB_DIR       = STORAGE_DIR / "knowledge_bases"
@@ -16,13 +17,19 @@ CHATS_DIR    = STORAGE_DIR / "chats"
 # ---- Allowed file types ----
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".md"}
 
-# ---- CORS origins (for local frontend dev) ----
+# ---- CORS origins ----
+# Add your real Vercel URL here (e.g. "https://pekoba.vercel.app").
+# Keep the localhost entries for local development.
 ALLOWED_ORIGINS = [
+    # --- Production ---
+    "https://pekoba.vercel.app",          # <-- replace with your actual Vercel URL
+    # --- Local dev ---
     "http://localhost",
-    "http://localhost:5500",
+    "http://localhost:5500",              # Live Server (VS Code)
     "http://127.0.0.1:5500",
     "http://localhost:3000",
-    "null",           # file:// origin used when opening index.html directly
+    "http://127.0.0.1:3000",
+    "null",                               # file:// origin (opening index.html directly)
 ]
 
 # ---- App metadata ----

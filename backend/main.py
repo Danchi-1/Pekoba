@@ -12,10 +12,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from config import (
     APP_TITLE, APP_DESCRIPTION, APP_VERSION,
     ALLOWED_ORIGINS, KB_DIR, DOCS_DIR, CHATS_DIR,
+    FRONTEND_DIR,
 )
 from api.routes import router
 
@@ -35,25 +37,20 @@ app = FastAPI(
 )
 
 # ---- CORS ----
-# Allow all origins in development; tighten for production.
+# Uses the explicit whitelist from config.py.
+# 'null' origin covers opening index.html directly from disk (file://).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],          # open for local dev / file:// frontend
-    allow_credentials=False,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ---- Routes ----
+# ---- Routes (must be before StaticFiles mount) ----
 app.include_router(router, prefix="/api/v1")
 
-
-# ---- Root ----
-@app.get("/", tags=["System"], summary="API root")
-def root():
-    return {
-        "service": APP_TITLE,
-        "version": APP_VERSION,
-        "docs": "/docs",
-        "api": "/api/v1",
-    }
+# ---- Serve frontend static files ----
+# html=True means index.html is served for any path that doesn't match a file,
+# so the SPA and direct file:// requests both work at http://localhost:8000.
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
