@@ -3,6 +3,7 @@ Pekoba Backend — config.py
 Central configuration and path constants.
 """
 
+import os
 from pathlib import Path
 
 # ---- Base Paths ----
@@ -13,17 +14,19 @@ STORAGE_DIR = BASE_DIR / "storage" / "data"
 KB_DIR       = STORAGE_DIR / "knowledge_bases"
 DOCS_DIR     = STORAGE_DIR / "documents"
 CHATS_DIR    = STORAGE_DIR / "chats"
+CHROMA_DIR   = STORAGE_DIR / "chroma"
 
 # ---- Allowed file types ----
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".md"}
 
+# ---- LLM / OpenRouter ----
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+LLM_MODEL          = "nvidia/nemotron-3-nano-30b-a3b:free"
+
 # ---- CORS origins ----
-# Add your real Vercel URL here (e.g. "https://pekoba.vercel.app").
-# Keep the localhost entries for local development.
 ALLOWED_ORIGINS = [
     # --- Production ---
-    "https://pekoba.vercel.app",          # <-- replace with your actual Vercel URL
-    # --- Local dev ---
+    "https://pekoba.vercel.app",
     "http://localhost",
     "http://localhost:5500",              # Live Server (VS Code)
     "http://127.0.0.1:5500",
