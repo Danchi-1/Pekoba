@@ -16,15 +16,20 @@ from fastapi.staticfiles import StaticFiles
 
 from config import (
     APP_TITLE, APP_DESCRIPTION, APP_VERSION,
-    ALLOWED_ORIGINS, KB_DIR, DOCS_DIR, CHATS_DIR,
+    ALLOWED_ORIGINS, USERS_DIR,
     FRONTEND_DIR,
 )
 from api.routes import router
+from services.user_service import cleanup_expired
 
 
-# ---- Ensure storage directories exist at startup ----
-for _dir in (KB_DIR, DOCS_DIR, CHATS_DIR):
-    _dir.mkdir(parents=True, exist_ok=True)
+# ---- Ensure users storage directory exists ----
+USERS_DIR.mkdir(parents=True, exist_ok=True)
+
+# ---- Clean up expired sessions on boot ----
+removed = cleanup_expired()
+if removed:
+    print(f"[startup] Cleaned up {removed} expired user session(s).")
 
 
 # ---- App factory ----

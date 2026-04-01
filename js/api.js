@@ -8,14 +8,26 @@
 
 const API_BASE_URL = 'http://localhost:8000/api/v1'; // <-- change for production
 
+// ---- User identity (persisted in localStorage) ----
+function getUserId() {
+  let uid = localStorage.getItem('pekoba_user_id');
+  if (!uid) {
+    uid = crypto.randomUUID();
+    localStorage.setItem('pekoba_user_id', uid);
+  }
+  return uid;
+}
+
 const API = (() => {
 
   // ---- Core fetch wrapper ----
   async function request(method, path, body = null, isFormData = false) {
-    const opts = {
-      method,
-      headers: isFormData ? {} : { 'Content-Type': 'application/json' },
-    };
+    const userId = getUserId();
+    const headers = isFormData
+      ? { 'X-User-ID': userId }
+      : { 'Content-Type': 'application/json', 'X-User-ID': userId };
+
+    const opts = { method, headers };
     if (body) {
       opts.body = isFormData ? body : JSON.stringify(body);
     }
@@ -25,7 +37,7 @@ const API = (() => {
       try {
         const err = await res.json();
         detail = err.detail || detail;
-      } catch (_) { /* ignore parse error */ }
+      } catch (_) { /* ignore */ }
       throw new Error(detail);
     }
     return res.json();

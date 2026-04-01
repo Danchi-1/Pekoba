@@ -1,114 +1,97 @@
 """
 Pekoba Backend — services/document_service.py
-Document upload, retrieval, and deletion.
+Document upload, retrieval, and deletion — scoped per user.
 """
+
+from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Optional
 
-from config import DOCS_DIR, ALLOWED_EXTENSIONS
+from config import ALLOWED_EXTENSIONS
+from services.user_service import docs_dir
 from utils.file_utils import (
     generate_id, utc_now,
-    read_json, write_json, delete_json, list_json_files,
-    save_bytes, delete_file, file_size,
+    read_json, write_json, delete_json,
+    save_bytes, delete_file,
 )
 
 
-# ---- Helpers ----
+# ---- Path helpers ----
 
-def _meta_path(doc_id: str) -> Path:
-    """Path to a document's JSON metadata file."""
-    return DOCS_DIR / f"{doc_id}.json"
+def _meta_path(user_id: str, doc_id: str) -> Path:
+    return docs_dir(user_id) / f"{doc_id}.json"
+
+def _file_path(user_id: str, doc_id: str, extension: str) -> Path:
+    return docs_dir(user_id) / f"{doc_id}{extension}"
 
 
-def _file_path(doc_id: str, extension: str) -> Path:
-    """Path to the actual uploaded binary file."""
-    return DOCS_DIR / f"{doc_id}{extension}"
-
+# ---- Validation ----
 
 def _validate_extension(filename: str) -> str:
-    """
-    Return the lowercase extension if allowed, else raise ValueError.
-    """
     ext = Path(filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         allowed = ", ".join(sorted(ALLOWED_EXTENSIONS))
-        raise ValueError(f"File type '{ext}' is not allowed. Accepted types: {allowed}")
+        raise ValueError(f"File type '{ext}' not allowed. Accepted: {allowed}")
     return ext
 
 
 # ---- Upload ----
 
 def save_document(
-    filename: str,
-    content: bytes,
-    knowledge_base_id: str,
+    user_id:            str,
+    filename:           str,
+    content:            bytes,
+    knowledge_base_id:  str,
 ) -> dict:
-    """
-    Persist an uploaded file and its metadata.
-    Returns the metadata dict.
-    """
-    ext = _validate_extension(filename)
+    ext    = _validate_extension(filename)
     doc_id = generate_id()
 
-    # Write binary content
-    dest = _file_path(doc_id, ext)
-    save_bytes(content, dest)
+    save_bytes(content, _file_path(user_id, doc_id, ext))
 
-    # Write metadata
     meta = {
-        "id": doc_id,
-        "name": f"{doc_id}{ext}",          # stored file name
-        "original_name": filename,
-        "size": len(content),
-        "extension": ext,
+        "id":               doc_id,
+        "name":             f"{doc_id}{ext}",
+        "original_name":    filename,
+        "size":             len(content),
+        "extension":        ext,
         "knowledge_base_id": knowledge_base_id,
-        "uploaded_at": utc_now(),
+        "uploaded_at":      utc_now(),
     }
-    write_json(_meta_path(doc_id), meta)
+    write_json(_meta_path(user_id, doc_id), meta)
     return meta
 
 
 # ---- Read ----
 
-def get_document(doc_id: str) -> Optional[dict]:
-    """Return document metadata by ID, or None."""
-    path = _meta_path(doc_id)
+def get_document(user_id: str, doc_id: str) -> Optional[dict]:
+    path = _meta_path(user_id, doc_id)
     if not path.exists():
         return None
     return read_json(path)
 
 
-def list_documents_for_kb(kb_id: str, doc_ids: List[str]) -> List[dict]:
-    """
-    Return metadata for all documents belonging to a KB.
-    Missing/corrupt entries are skipped gracefully.
-    """
+def list_documents_for_kb(user_id: str, kb_id: str, doc_ids: List[str]) -> List[dict]:
     docs = []
     for doc_id in doc_ids:
-        meta = get_document(doc_id)
+        meta = get_document(user_id, doc_id)
         if meta:
             docs.append(meta)
-    # Newest first
     docs.sort(key=lambda d: d.get("uploaded_at", ""), reverse=True)
     return docs
 
 
+def get_file_path(user_id: str, doc_id: str, extension: str) -> Path:
+    """Return the path to the stored binary file."""
+    return _file_path(user_id, doc_id, extension)
+
+
 # ---- Delete ----
 
-def delete_document(doc_id: str) -> bool:
-    """
-    Delete the binary file and its metadata.
-    Returns True if the metadata record existed.
-    """
-    meta = get_document(doc_id)
+def delete_document(user_id: str, doc_id: str) -> bool:
+    meta = get_document(user_id, doc_id)
     if meta is None:
         return False
-
-    # Delete binary file
-    bin_path = _file_path(doc_id, meta["extension"])
-    delete_file(bin_path)
-
-    # Delete metadata
-    delete_json(_meta_path(doc_id))
+    delete_file(_file_path(user_id, doc_id, meta["extension"]))
+    delete_json(_meta_path(user_id, doc_id))
     return True

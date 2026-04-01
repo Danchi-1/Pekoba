@@ -10,11 +10,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent          # project root — contains index.html
 STORAGE_DIR = BASE_DIR / "storage" / "data"
-
-KB_DIR       = STORAGE_DIR / "knowledge_bases"
-DOCS_DIR     = STORAGE_DIR / "documents"
-CHATS_DIR    = STORAGE_DIR / "chats"
-CHROMA_DIR   = STORAGE_DIR / "chroma"
+USERS_DIR   = STORAGE_DIR / "users"   # users/{user_id}/...
 
 # ---- Allowed file types ----
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".md"}
