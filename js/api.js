@@ -137,6 +137,13 @@ const API = (() => {
     async health() {
       return request('GET', '/health');
     },
+
+    // ---- Conversations (History page) ----
+
+    /** GET /conversations — list all KBs that have chat history */
+    async listAllConversations() {
+      return request('GET', '/conversations');
+    },
   };
 })();
 

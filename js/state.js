@@ -6,31 +6,34 @@
 const State = (() => {
   // ---- Initial State ----
   const _state = {
-    currentPage: 'home',          // 'home' | 'dashboard'
+    currentPage: 'home',          // 'home' | 'dashboard' | 'kb-detail' | 'history'
     theme: localStorage.getItem('pekoba_theme') || 'light',
 
-    knowledgeBases: [
-      { id: 'kb_1', name: 'Research Papers', description: 'Academic research & papers', docCount: 3, emoji: '📚' },
-      { id: 'kb_2', name: 'Project Docs',    description: 'Internal project documentation', docCount: 5, emoji: '📁' },
-    ],
+    knowledgeBases: [],           // loaded from API on dashboard enter
     activeKBId: null,
 
-    documents: {},          // { [kbId]: [ { id, name, size, type, uploadedAt } ] }
-    chatHistory: {},        // { [kbId]: [ { role, content, sources, timestamp } ] }
+    documents:   {},              // { [kbId]: [ doc ] }
+    chatHistory: {},              // { [kbId]: [ msg ] }
 
-    isLoading: false,       // AI response loading
-    isIndexing: false,      // Document indexing in progress
+    isLoading:  false,            // AI response in flight
+    isIndexing: false,
 
     settingsOpen: false,
-    modalOpen: false,
+    modalOpen:    false,
+
+    // KB detail page
+    detailKBId: null,
+    detailDocs: [],
+
+    profileInitials: 'Me',
   };
 
   const _listeners = {};
 
   // ---- Helpers ----
   function _notify(key) {
-    (_listeners[key] || []).forEach(fn => fn(_state[key]));
-    (_listeners['*'] || []).forEach(fn => fn(_state));
+    (_listeners[key]  || []).forEach(fn => fn(_state[key]));
+    (_listeners['*']  || []).forEach(fn => fn(_state));
   }
 
   // ---- Public API ----
@@ -40,11 +43,8 @@ const State = (() => {
     },
 
     set(key, value) {
-      if (_state[key] === value) return;
       _state[key] = value;
       _notify(key);
-
-      // Persist theme
       if (key === 'theme') {
         localStorage.setItem('pekoba_theme', value);
       }
@@ -87,7 +87,6 @@ const State = (() => {
     addDocument(kbId, doc) {
       if (!_state.documents[kbId]) _state.documents[kbId] = [];
       _state.documents[kbId] = [..._state.documents[kbId], doc];
-      // Update KB doc count
       const kb = _state.knowledgeBases.find(k => k.id === kbId);
       if (kb) {
         kb.docCount = _state.documents[kbId].length;
