@@ -324,6 +324,14 @@
           </ul>
         </div>
 
+        <!-- History nav -->
+        <div class="sidebar-section sidebar-section-nav">
+          <button class="sidebar-nav-btn" id="history-nav-btn" aria-label="Chat History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Chat History
+          </button>
+        </div>
+
         <!-- Sidebar Footer -->
         <div class="sidebar-footer">
           <button class="sidebar-avatar-btn" id="sidebar-avatar-btn" aria-label="Open settings" title="Settings">
@@ -452,6 +460,111 @@
     </div><!-- /layout -->
 
   </div><!-- /page-dashboard -->
+
+
+  <!-- ============================================================
+       KB DETAIL PAGE
+       ============================================================ -->
+  <div id="page-kb-detail" class="page hidden">
+    <div class="detail-layout">
+
+      <!-- Detail Header -->
+      <header class="detail-header">
+        <button class="detail-back-btn" id="kb-detail-back-btn" aria-label="Back to dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="detail-header-info">
+          <div class="detail-kb-emoji" id="detail-kb-emoji">📁</div>
+          <div>
+            <h1 class="detail-kb-name" id="detail-kb-name">Knowledge Base</h1>
+            <p class="detail-kb-desc" id="detail-kb-desc"></p>
+          </div>
+        </div>
+        <div class="detail-header-actions">
+          <button class="btn btn-outline btn-sm" id="detail-reindex-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Re-index All
+          </button>
+          <button class="btn btn-primary btn-sm" id="detail-chat-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Open Chat
+          </button>
+        </div>
+      </header>
+
+      <!-- Upload Zone (compact) -->
+      <div class="detail-upload-zone" id="detail-upload-zone">
+        <div class="detail-upload-inner" id="detail-upload-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Drop files or</span>
+          <label class="btn btn-outline btn-xs" for="detail-file-input">Browse</label>
+          <input type="file" id="detail-file-input" multiple accept=".pdf,.md,.txt" class="sr-only" />
+          <span class="detail-upload-hint">PDF, MD, TXT</span>
+        </div>
+      </div>
+
+      <!-- Documents Table -->
+      <div class="detail-docs-section">
+        <div class="detail-docs-header">
+          <span class="detail-docs-title">Documents</span>
+          <span class="detail-doc-count" id="detail-doc-count">—</span>
+        </div>
+        <div class="detail-table-wrap">
+          <table class="detail-table" id="detail-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Uploaded</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="detail-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+          <div class="detail-table-empty hidden" id="detail-table-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <p>No documents yet — upload some above.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-kb-detail -->
+
+
+  <!-- ============================================================
+       HISTORY PAGE
+       ============================================================ -->
+  <div id="page-history" class="page hidden">
+    <div class="history-layout">
+
+      <header class="history-header">
+        <button class="detail-back-btn" id="history-back-btn" aria-label="Back to dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div>
+          <h1 class="history-title">Chat History</h1>
+          <p class="history-subtitle">All past conversations across your knowledge bases</p>
+        </div>
+      </header>
+
+      <div class="history-list" id="history-list">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="history-empty hidden" id="history-empty">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="32" cy="32" r="28" opacity="0.2"/><circle cx="32" cy="32" r="7" opacity="0.8"/></svg>
+        <h2>No conversations yet</h2>
+        <p>Start chatting with a knowledge base to see your history here.</p>
+      </div>
+
+    </div>
+  </div><!-- /page-history -->
 
 
   <!-- ============================================================

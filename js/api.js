@@ -6,7 +6,7 @@
  * PRODUCTION: set API_BASE_URL to your Render backend URL.
  */
 
-const API_BASE_URL = 'http://localhost:8000/api/v1'; // <-- change for production
+const API_BASE_URL = 'https://pekoba.onrender.com/api/v1'; // <-- change for local dev
 
 // ---- User identity (persisted in localStorage) ----
 function getUserId() {
@@ -54,6 +54,11 @@ const API = (() => {
     /** POST /kb — create a knowledge base */
     async createKB(name, description = '') {
       return request('POST', '/kb', { name, description });
+    },
+
+    /** GET /kb/:id — get single knowledge base */
+    async getKB(kbId) {
+      return request('GET', `/kb/${kbId}`);
     },
 
     /** DELETE /kb/:id — delete a knowledge base */
@@ -104,6 +109,11 @@ const API = (() => {
       });
     },
 
+    /** GET /chat — all conversations summary (for history page) */
+    async listAllConversations() {
+      return request('GET', '/chat');
+    },
+
     /** GET /chat/:kbId — full conversation history */
     async getChatHistory(kbId) {
       return request('GET', `/chat/${kbId}`);
@@ -129,5 +139,4 @@ const API = (() => {
     },
   };
 })();
-
 
