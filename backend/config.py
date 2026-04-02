@@ -19,6 +19,10 @@ ALLOWED_EXTENSIONS = {".pdf", ".txt", ".md"}
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 LLM_MODEL          = "nvidia/nemotron-3-nano-30b-a3b:free"
 
+# ---- Embeddings (OpenRouter — text-embedding-3-small) ----
+EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_DIMS  = 1536
+
 # ---- CORS origins ----
 ALLOWED_ORIGINS = [
     # --- Production ---

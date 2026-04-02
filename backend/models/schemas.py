@@ -49,10 +49,18 @@ class DocumentListResponse(BaseModel):
 
 # ---- Chat ----
 
+class SourceRef(BaseModel):
+    filename: str
+    snippet:  str
+    score:    float = 0.0
+
+
 class ChatMessage(BaseModel):
-    role: str                           # "user" | "assistant"
-    content: str
+    id:        Optional[str] = None
+    role:      str                       # "user" | "assistant"
+    content:   str
     timestamp: str
+    sources:   List[SourceRef] = []      # populated for assistant messages
 
 
 class ChatRequest(BaseModel):
@@ -70,6 +78,19 @@ class ChatResponse(BaseModel):
 class ChatHistoryResponse(BaseModel):
     knowledge_base_id: str
     messages: List[ChatMessage]
+    total: int
+
+
+class ConversationSummary(BaseModel):
+    knowledge_base_id:   str
+    knowledge_base_name: str
+    message_count:       int
+    last_message_at:     Optional[str] = None
+    first_question:      Optional[str] = None   # preview text
+
+
+class AllConversationsResponse(BaseModel):
+    conversations: List[ConversationSummary]
     total: int
 
 

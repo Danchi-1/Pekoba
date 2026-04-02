@@ -11,7 +11,7 @@ from fastapi import (
 from models.schemas import (
     KnowledgeBaseCreate, KnowledgeBaseResponse, KnowledgeBaseListResponse,
     DocumentMeta, DocumentListResponse,
-    ChatRequest, ChatResponse, ChatHistoryResponse,
+    ChatRequest, ChatResponse, ChatHistoryResponse, AllConversationsResponse,
     ReindexResponse, SuccessResponse,
 )
 from services import kb_service, document_service, chat_service, rag_service
@@ -184,6 +184,38 @@ def clear_chat_history(kb_id: str, user_id: str = Depends(require_user)):
         raise HTTPException(404, f"Knowledge base '{kb_id}' not found.")
     chat_service.clear_history(user_id, kb_id)
     return {"success": True, "message": "Chat history cleared."}
+
+
+@router.get("/chat", response_model=AllConversationsResponse,
+            tags=["Chat"], summary="List all conversations across all KBs")
+def list_all_conversations(user_id: str = Depends(require_user)):
+    """
+    Returns a summary of every KB that has chat history, ordered by most recent.
+    Used by the Chat History page.
+    """
+    kbs = kb_service.list_kbs(user_id)
+    summaries = []
+    for kb in kbs:
+        history = chat_service.get_history(user_id, kb["id"])
+        messages = history.get("messages", [])
+        if not messages:
+            continue
+        # Find first user question
+        first_q = next(
+            (m["content"] for m in messages if m["role"] == "user"), None
+        )
+        # Most recent message timestamp
+        last_ts = messages[-1].get("timestamp") if messages else None
+        summaries.append({
+            "knowledge_base_id":   kb["id"],
+            "knowledge_base_name": kb["name"],
+            "message_count":       len(messages),
+            "last_message_at":     last_ts,
+            "first_question":      first_q,
+        })
+    # Sort by last_message_at descending
+    summaries.sort(key=lambda s: s["last_message_at"] or "", reverse=True)
+    return {"conversations": summaries, "total": len(summaries)}
 
 
 # ============================================================

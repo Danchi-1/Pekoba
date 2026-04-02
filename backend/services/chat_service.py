@@ -1,6 +1,7 @@
 """
 Pekoba Backend — services/chat_service.py
 Conversation history + full RAG pipeline — scoped per user.
+Sources are stored alongside assistant messages for history replay.
 """
 
 from __future__ import annotations
@@ -26,9 +27,21 @@ def _load_history(user_id: str, kb_id: str) -> dict:
     return {"knowledge_base_id": kb_id, "messages": []}
 
 
-def _append(user_id: str, kb_id: str, role: str, content: str) -> dict:
+def _append(
+    user_id: str,
+    kb_id:   str,
+    role:    str,
+    content: str,
+    sources: list[dict] | None = None,
+) -> dict:
     history = _load_history(user_id, kb_id)
-    msg = {"id": generate_id(), "role": role, "content": content, "timestamp": utc_now()}
+    msg = {
+        "id":        generate_id(),
+        "role":      role,
+        "content":   content,
+        "timestamp": utc_now(),
+        "sources":   sources or [],
+    }
     history["messages"].append(msg)
     write_json(_chat_path(user_id, kb_id), history)
     return msg
@@ -80,8 +93,6 @@ def handle_chat(user_id: str, kb_id: str, user_message: str) -> dict[str, Any]:
     except Exception as exc:
         reply_text = f"AI error: {exc}. Please try again."
 
-    assistant_msg = _append(user_id, kb_id, "assistant", reply_text)
-
     sources = [
         {
             "filename": c["filename"],
@@ -90,6 +101,8 @@ def handle_chat(user_id: str, kb_id: str, user_message: str) -> dict[str, Any]:
         }
         for c in chunks
     ]
+
+    assistant_msg = _append(user_id, kb_id, "assistant", reply_text, sources=sources)
 
     return {
         "reply":             reply_text,
