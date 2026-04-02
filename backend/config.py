@@ -6,6 +6,13 @@ Central configuration and path constants.
 import os
 from pathlib import Path
 
+# Load .env file automatically when present (local development)
+try:
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).parent / ".env")
+except ImportError:
+    pass  # python-dotenv not installed in production; env vars set directly
+
 # ---- Base Paths ----
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent          # project root — contains index.html

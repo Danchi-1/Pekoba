@@ -250,6 +250,40 @@ def reindex(kb_id: str, background_tasks: BackgroundTasks,
 
 
 # ============================================================
+# CONVERSATIONS (history overview)
+# ============================================================
+
+@router.get(
+    "/conversations",
+    summary="List all KB conversations with chat history",
+    tags=["Chat"],
+)
+def list_conversations(user_id: str = Depends(require_user)):
+    """
+    Returns a summary card for every KB that has at least one message.
+    Used by the History page.
+    """
+    kbs = kb_service.list_kbs(user_id)
+    conversations = []
+    for kb in kbs:
+        history  = chat_service.get_history(user_id, kb["id"])
+        messages = history.get("messages", [])
+        if not messages:
+            continue
+        user_msgs = [m for m in messages if m["role"] == "user"]
+        conversations.append({
+            "knowledge_base_id":   kb["id"],
+            "knowledge_base_name": kb["name"],
+            "message_count":       len(messages),
+            "first_question":      user_msgs[0]["content"] if user_msgs else "",
+            "last_message_at":     messages[-1].get("timestamp", ""),
+        })
+    # Most recently active first
+    conversations.sort(key=lambda c: c["last_message_at"], reverse=True)
+    return {"conversations": conversations}
+
+
+# ============================================================
 # HEALTH
 # ============================================================
 
