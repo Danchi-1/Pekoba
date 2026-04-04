@@ -34,12 +34,14 @@
   // PAGE NAVIGATION
   // ============================================================
   async function goToDashboard() {
+    closeDrawers();
     State.set('currentPage', 'dashboard');
     UI.showPage('dashboard');
     await loadKBList();
   }
 
   function goToHome() {
+    closeDrawers();
     State.set('currentPage', 'home');
     UI.showPage('home');
   }
@@ -72,6 +74,7 @@
   }
 
   async function goToHistory() {
+    closeDrawers();
     State.set('currentPage', 'history');
     UI.showPage('history');
     UI.renderHistorySkeleton();
@@ -122,6 +125,7 @@
   }
 
   async function selectKB(id, skipLoad = false) {
+    closeDrawers();       // close sidebar after picking a KB on mobile
     State.set('activeKBId', id);
     const kb = State.get('knowledgeBases').find(k => k.id === id) || null;
     UI.renderKBList(State.get('knowledgeBases'), id);
@@ -438,6 +442,28 @@
   }
 
   // ============================================================
+  // MOBILE DRAWER HELPERS
+  // ============================================================
+  const _layout = document.getElementById('layout');
+
+  function toggleSidebar() {
+    const isOpen = _layout.classList.toggle('sidebar-open');
+    _layout.classList.remove('docs-open');   // only one drawer at a time
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function toggleDocs() {
+    const isOpen = _layout.classList.toggle('docs-open');
+    _layout.classList.remove('sidebar-open');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function closeDrawers() {
+    _layout.classList.remove('sidebar-open', 'docs-open');
+    document.body.style.overflow = '';
+  }
+
+  // ============================================================
   // EVENT BINDING
   // ============================================================
   function bindEvents() {
@@ -480,6 +506,11 @@
       document.getElementById('navbar').style.boxShadow =
         window.scrollY > 10 ? 'var(--shadow-md)' : 'none';
     });
+
+    // ---- MOBILE DRAWERS ----
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleSidebar);
+    document.getElementById('mobile-docs-btn').addEventListener('click', toggleDocs);
+    document.getElementById('mobile-overlay').addEventListener('click', closeDrawers);
 
     // ---- KB LIST ----
     document.getElementById('kb-list').addEventListener('click', e => {
@@ -679,6 +710,9 @@
     // ---- ESCAPE KEY ----
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (_layout.classList.contains('sidebar-open') || _layout.classList.contains('docs-open')) {
+          closeDrawers(); return;
+        }
         if (!document.getElementById('modal-overlay').classList.contains('hidden')) {
           UI.closeModal();
         } else if (document.getElementById('settings-panel').classList.contains('open')) {

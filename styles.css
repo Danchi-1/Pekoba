@@ -3610,3 +3610,276 @@ h6 {
 
   .history-card-header { flex-direction: column; align-items: flex-start; }
 }
+
+
+/* ==============================================================
+   MOBILE RESPONSIVE — DASHBOARD & LANDING
+   Show only chat area by default; sidebar & doc panel become
+   slide-in drawers triggered by buttons in the chat header.
+   ============================================================== */
+
+/* Hide mobile-only buttons on desktop */
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+
+  /* ---- Show mobile-only controls ---- */
+  .mobile-only {
+    display: flex !important;
+  }
+
+  /* ---- Single-column layout: only chat area visible ---- */
+  .app-layout {
+    display: block;          /* replace grid — one column on mobile */
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .chat-area {
+    height: 100vh;
+    width: 100%;
+  }
+
+  /* ---- Sidebar → slide-in left drawer ---- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(280px, 82vw);
+    height: 100%;
+    z-index: 310;
+    transform: translateX(-100%);
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      box-shadow var(--dur-slow) var(--ease-out);
+    box-shadow: none;
+    /* Keep sidebar scrollable even when it's a drawer */
+    overflow-y: auto;
+  }
+
+  .app-layout.sidebar-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* ---- Doc panel → slide-in right drawer ---- */
+  .doc-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(320px, 92vw);
+    height: 100%;
+    z-index: 310;
+    transform: translateX(100%);
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      box-shadow var(--dur-slow) var(--ease-out);
+    box-shadow: none;
+    overflow-y: auto;
+  }
+
+  .app-layout.docs-open .doc-panel {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* ---- Mobile overlay (shared backdrop) ---- */
+  .mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 305;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    cursor: pointer;
+    animation: mobile-fade-in 0.22s ease;
+  }
+
+  @keyframes mobile-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .app-layout.sidebar-open .mobile-overlay,
+  .app-layout.docs-open .mobile-overlay {
+    display: block;
+  }
+
+  /* ---- Chat header on mobile ---- */
+  .chat-header {
+    padding: 0.625rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .chat-kb-name {
+    font-size: var(--text-base);
+  }
+
+  /* ---- Touch targets ---- */
+  .kb-item {
+    min-height: 52px;
+    padding: 0.75rem;
+  }
+
+  /* Always show action buttons (no hover on touchscreen) */
+  .kb-item-delete,
+  .kb-item-detail {
+    opacity: 1;
+  }
+
+  .sidebar-add-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidebar-nav-btn {
+    padding: 1rem 1.25rem;
+    font-size: var(--text-base);
+  }
+
+  /* ---- Chat body padding ---- */
+  .chat-body {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .chat-input-area {
+    padding: 0.625rem 0.75rem;
+  }
+
+  /* ---- Empty state ---- */
+  .empty-chips {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chip {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+
+/* ==============================================================
+   LANDING PAGE — MOBILE
+   ============================================================== */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .navbar-inner {
+    padding: 0 1rem;
+    height: 58px;
+  }
+
+  .navbar-center {
+    display: none;
+  }
+
+  /* Hero: single column, no visual illustration */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.25rem 2rem;
+    min-height: auto;
+    gap: 2rem;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+  }
+
+  .hero-subtext {
+    font-size: var(--text-base);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    gap: 1rem;
+    padding: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .stat-item {
+    min-width: 80px;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Features: single column */
+  .features {
+    padding: 4rem 0;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* How it works: vertical */
+  .how-it-works {
+    padding: 4rem 0;
+  }
+
+  .steps-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .step-connector {
+    display: none;
+  }
+
+  .step-item {
+    max-width: 100%;
+    width: 100%;
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .step-number {
+    flex-shrink: 0;
+    font-size: var(--text-xl);
+  }
+
+  .step-icon-wrap {
+    display: none;    /* hide icon on mobile to keep it compact */
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 4rem 1.25rem;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
