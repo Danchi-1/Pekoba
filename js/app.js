@@ -93,6 +93,17 @@
     State.set('currentPage', 'dashboard');
   }
 
+  async function goToGuide() {
+    closeDrawers();
+    State.set('currentPage', 'guide');
+    UI.showPage('guide');
+  }
+
+  function goBackFromGuide() {
+    UI.showPage('dashboard');
+    State.set('currentPage', 'dashboard');
+  }
+
   // ============================================================
   // KNOWLEDGE BASES
   // ============================================================
@@ -491,6 +502,8 @@
     document.getElementById('history-nav-btn').addEventListener('click', goToHistory);
     document.getElementById('history-back-btn').addEventListener('click', goBackFromHistory);
     document.getElementById('kb-detail-back-btn').addEventListener('click', goBackFromKBDetail);
+    document.getElementById('guide-nav-btn').addEventListener('click', goToGuide);
+    document.getElementById('guide-back-btn').addEventListener('click', goBackFromGuide);
 
     // Smooth nav links
     document.querySelectorAll('.nav-link').forEach(link => {

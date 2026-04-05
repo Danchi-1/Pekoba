@@ -330,6 +330,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             Chat History
           </button>
+          <button class="sidebar-nav-btn" id="guide-nav-btn" aria-label="AI Guide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            AI Guide
+          </button>
         </div>
 
         <!-- Sidebar Footer -->
@@ -576,6 +580,258 @@
 
     </div>
   </div><!-- /page-history -->
+
+
+  <!-- ============================================================
+       AI GUIDE PAGE
+       ============================================================ -->
+  <div id="page-guide" class="page hidden">
+    <div class="guide-layout">
+
+      <!-- Header -->
+      <header class="guide-header">
+        <button class="detail-back-btn" id="guide-back-btn" aria-label="Back to dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="guide-header-inner">
+          <div class="guide-header-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h1 class="guide-title">AI Guide</h1>
+            <p class="guide-subtitle">Understand how Pekoba works and how to get the best results</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Setup Requirements Banner -->
+      <div class="guide-banner guide-banner-setup" id="guide-setup-banner">
+        <div class="guide-banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="guide-banner-body">
+          <strong>Setup Required Before AI Responds</strong>
+          <p>Pekoba's AI features require an <code>OPENROUTER_API_KEY</code> to be configured in the backend. Without it, the chat will not generate AI responses. See the setup section below for instructions.</p>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <section class="guide-section">
+        <h2 class="guide-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          How Pekoba's AI Works
+        </h2>
+        <p class="guide-section-desc">Pekoba uses a <strong>Retrieval-Augmented Generation (RAG)</strong> pipeline. This means the AI does not have general knowledge — it only knows what's in your uploaded documents.</p>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="guide-step-num">1</div>
+            <div class="guide-step-body">
+              <strong>Upload documents</strong>
+              <span>Add PDF, MD, or TXT files to a Knowledge Base.</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">2</div>
+            <div class="guide-step-body">
+              <strong>Pekoba indexes them</strong>
+              <span>Files are split into chunks and converted into semantic vectors (embeddings) via OpenRouter's embedding API.</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">3</div>
+            <div class="guide-step-body">
+              <strong>You ask a question</strong>
+              <span>Your question is also turned into an embedding and matched against the stored chunks.</span>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">4</div>
+            <div class="guide-step-body">
+              <strong>AI generates an answer</strong>
+              <span>The top matching chunks are passed to the LLM (currently <code>nvidia/nemotron-3-nano-30b-a3b:free</code> via OpenRouter), which generates a cited answer.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What Works -->
+      <section class="guide-section">
+        <h2 class="guide-section-title guide-section-title-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          What Works
+        </h2>
+        <div class="guide-cards">
+
+          <div class="guide-card guide-card-works">
+            <div class="guide-card-icon">📄</div>
+            <div class="guide-card-body">
+              <strong>Uploading PDF, MD, and TXT files</strong>
+              <p>These three formats are fully supported and will be indexed and made searchable.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-works">
+            <div class="guide-card-icon">💬</div>
+            <div class="guide-card-body">
+              <strong>Asking questions about your documents</strong>
+              <p>Once files are uploaded and a Knowledge Base is selected, the AI can answer specific questions referencing your content.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-works">
+            <div class="guide-card-icon">📎</div>
+            <div class="guide-card-body">
+              <strong>Source citations</strong>
+              <p>Every AI answer includes references to the exact document chunks used to generate it. Tap "sources referenced" to see them.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-works">
+            <div class="guide-card-icon">🗂️</div>
+            <div class="guide-card-body">
+              <strong>Multiple Knowledge Bases</strong>
+              <p>Create separate Knowledge Bases for different topics (e.g. "Work Reports", "Research Notes") to keep document scopes isolated.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-works">
+            <div class="guide-card-icon">🔄</div>
+            <div class="guide-card-body">
+              <strong>Re-indexing documents</strong>
+              <p>If something seems off, use the re-index button to rebuild the vector store for a Knowledge Base.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- What Doesn't Work Yet -->
+      <section class="guide-section">
+        <h2 class="guide-section-title guide-section-title-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          What Doesn't Work Yet
+        </h2>
+        <div class="guide-cards">
+
+          <div class="guide-card guide-card-blocked">
+            <div class="guide-card-icon">🔑</div>
+            <div class="guide-card-body">
+              <strong>AI responses without an API key</strong>
+              <p>The chat will not produce answers if <code>OPENROUTER_API_KEY</code> is not set in the backend environment. You'll see an error or empty response.</p>
+              <span class="guide-fix-label">Fix: Add the key to your <code>.env</code> file — see Setup below.</span>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-blocked">
+            <div class="guide-card-icon">📊</div>
+            <div class="guide-card-body">
+              <strong>Word documents (.docx / .doc)</strong>
+              <p>.docx and .doc files are shown in the UI feature list but are <em>not currently processed</em> by the backend. Only <code>.pdf</code>, <code>.md</code>, and <code>.txt</code> are supported.</p>
+              <span class="guide-fix-label">Workaround: Convert .docx to PDF or copy text into a .txt file before uploading.</span>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-blocked">
+            <div class="guide-card-icon">🖼️</div>
+            <div class="guide-card-body">
+              <strong>Images, spreadsheets, and other formats</strong>
+              <p>Only text-based documents are supported. Images embedded in PDFs, Excel files, PowerPoint, or audio are not processed.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-blocked">
+            <div class="guide-card-icon">🧠</div>
+            <div class="guide-card-body">
+              <strong>General-purpose AI knowledge</strong>
+              <p>Pekoba's AI is grounded exclusively in your documents. It will not answer general questions (like "What is the capital of France?") unless that information is in your files.</p>
+            </div>
+          </div>
+
+          <div class="guide-card guide-card-blocked">
+            <div class="guide-card-icon">⚡</div>
+            <div class="guide-card-body">
+              <strong>Asking before uploading</strong>
+              <p>The AI cannot answer if no documents have been uploaded and indexed. Always upload files first, then ask questions.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Setup Instructions -->
+      <section class="guide-section">
+        <h2 class="guide-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Getting Started — Setup Checklist
+        </h2>
+        <div class="guide-checklist">
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">01</div>
+            <div class="guide-checklist-body">
+              <strong>Get an OpenRouter API Key</strong>
+              <p>Visit <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a>, create an account, and generate an API key. The free tier is sufficient to use Pekoba.</p>
+            </div>
+          </div>
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">02</div>
+            <div class="guide-checklist-body">
+              <strong>Add the key to your backend</strong>
+              <p>In the <code>backend/</code> directory, copy <code>.env.example</code> to <code>.env</code> and set your key:</p>
+              <pre class="guide-code">OPENROUTER_API_KEY=sk-or-xxxxxxxxxxxxxxxxxx</pre>
+            </div>
+          </div>
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">03</div>
+            <div class="guide-checklist-body">
+              <strong>Start the backend</strong>
+              <p>From the project root, run the startup script or start the FastAPI server directly:</p>
+              <pre class="guide-code">bash start.sh
+# or
+cd backend && uvicorn main:app --reload</pre>
+            </div>
+          </div>
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">04</div>
+            <div class="guide-checklist-body">
+              <strong>Create a Knowledge Base</strong>
+              <p>From the dashboard, click the <strong>+</strong> button in the sidebar to create your first Knowledge Base.</p>
+            </div>
+          </div>
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">05</div>
+            <div class="guide-checklist-body">
+              <strong>Upload documents</strong>
+              <p>Use the document panel (the 📄 button on mobile) to upload PDF, MD, or TXT files into your Knowledge Base.</p>
+            </div>
+          </div>
+          <div class="guide-checklist-item">
+            <div class="guide-checklist-num">06</div>
+            <div class="guide-checklist-body">
+              <strong>Start chatting</strong>
+              <p>Once files are indexed (status shows <em>Ready</em>), type your question in the chat input and press Enter or tap the send button.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="guide-section">
+        <h2 class="guide-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Tips for Best Results
+        </h2>
+        <ul class="guide-tips">
+          <li><strong>Be specific</strong> — "What was the total revenue in Q3 2024?" works better than "tell me about revenue".</li>
+          <li><strong>Use document scoping</strong> — Put related files in the same Knowledge Base so context is focused.</li>
+          <li><strong>Check your sources</strong> — Every answer shows which chunks were retrieved. If the answer seems wrong, the sources reveal why.</li>
+          <li><strong>Re-index after updates</strong> — If you delete and re-upload a document, use the Re-index button to refresh the vector store.</li>
+          <li><strong>Plain text is clearest</strong> — PDF text extraction can sometimes lose formatting. When precision matters, use <code>.txt</code> or <code>.md</code> files.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div><!-- /page-guide -->
 
 
   <!-- ============================================================

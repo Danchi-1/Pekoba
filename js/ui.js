@@ -387,7 +387,7 @@ const UI = (() => {
 
   // ---- PAGE SWITCHING ----
   function showPage(page) {
-    const pages = ['page-home', 'page-dashboard', 'page-kb-detail', 'page-history'];
+    const pages = ['page-home', 'page-dashboard', 'page-kb-detail', 'page-history', 'page-guide'];
     pages.forEach(id => {
       document.getElementById(id).classList.toggle('hidden', id !== `page-${page}`);
     });
